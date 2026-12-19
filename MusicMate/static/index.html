@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MusicMate</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <h1>♪ MusicMate</h1>
+    <span class="sub">Cuéntame cómo estás y te busco música y conciertos</span>
+    <div id="status"></div>
+  </header>
+  <div id="banner" class="hidden"></div>
+  <main>
+    <section id="chat">
+      <div id="messages"></div>
+      <div id="chips"></div>
+      <form id="form" autocomplete="off">
+        <input id="input" placeholder="Ej: acabo de aprobar el último examen y quiero celebrarlo..." />
+        <button type="submit" id="send">Enviar</button>
+        <button type="button" id="reset" class="ghost" title="Nueva conversación">↺</button>
+      </form>
+    </section>
+    <aside id="panel">
+      <nav id="tabs">
+        <button data-tab="discover" class="active">Descubrir</button>
+        <button data-tab="playlist">Playlist</button>
+        <button data-tab="artists">Artistas</button>
+        <button data-tab="concerts">Conciertos</button>
+        <button data-tab="trace">Traza MCP</button>
+      </nav>
+      <div id="tab-discover" class="tab"></div>
+      <div id="tab-playlist" class="tab hidden"></div>
+      <div id="tab-artists" class="tab hidden"></div>
+      <div id="tab-concerts" class="tab hidden"></div>
+      <div id="tab-trace" class="tab hidden"></div>
+    </aside>
+  </main>
+  <audio id="player"></audio>
+  <script src="/static/app.js"></script>
+</body>
+</html>
