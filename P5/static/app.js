@@ -36,7 +36,30 @@ async function api(path, options = {}) {
 
 // ---------- chat ----------
 function addMsg(text, cls) {
-  const m = el("div", { class: `msg ${cls}` }, text);
+  const m = el("div", { class: `msg ${cls}` });
+
+  if (cls === "bot") {
+    const formato = /\*\*(.+?)\*\*|\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)|(https?:\/\/[^\s]+)/g;
+    let inicio = 0;
+
+    for (const match of text.matchAll(formato)) {
+      m.append(text.slice(inicio, match.index));
+
+      if (match[1]) {
+        m.append(el("strong", {}, match[1]));
+      } else {
+        const url = match[3] || match[4];
+        m.append(link(match[2] || "Abrir enlace", url));
+      }
+
+      inicio = match.index + match[0].length;
+    }
+
+    m.append(text.slice(inicio));
+  } else {
+    m.append(text);
+  }
+
   $("#messages").append(m);
   $("#messages").scrollTop = $("#messages").scrollHeight;
   return m;

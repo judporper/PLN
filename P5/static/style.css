@@ -18,6 +18,8 @@ main { flex: 1; display: grid; grid-template-columns: minmax(320px, 40%) 1fr; mi
 .msg.bot { align-self: flex-start; background: var(--card); border: 1px solid var(--line); }
 .msg.tools { align-self: flex-start; background: transparent; color: var(--muted); font-size: 12px; padding: 0 6px; }
 .msg.err { align-self: flex-start; background: #4a2a3a; }
+.msg a {color: #c4a0ff;font-weight: bold;text-decoration: underline;cursor: pointer;}
+.msg a:hover {color: #ffffff;}
 #chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 16px 8px; }
 .chip { background: var(--card2); color: var(--text); border: 1px solid var(--line); border-radius: 16px; padding: 5px 11px; font-size: 12px; cursor: pointer; }
 .chip:hover { border-color: var(--accent); }

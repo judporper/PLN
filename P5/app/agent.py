@@ -14,7 +14,7 @@ MAX_HISTORY = 40     # mensajes que se conservan por sesión
 # Los modelos locales tienen poco contexto y los planes gratuitos limitan los tokens por minuto:
 # al modelo solo se le devuelve una versión compacta de cada resultado (la web recibe el completo).
 MAX_TOOL_CHARS = 3500 if LOCAL else 5000
-DROP_KEYS = {"image", "artwork", "preview", "calendar_url", "filters"}
+DROP_KEYS = {"image", "artwork", "preview", "filters"}
 
 
 def system_prompt() -> str:
@@ -27,8 +27,11 @@ Cómo trabajar:
 - Si find_concerts no devuelve nada en su ciudad, prueba una vez en todo el país o con otro país cercano y explícaselo con honestidad. Nunca inventes conciertos, fechas, precios ni canciones: solo habla de lo que devuelvan las herramientas.
 - Guarda canciones, artistas o conciertos solo cuando la persona lo pida o lo acepte. Si menciona su ciudad, presupuesto o géneros favoritos, guárdalos con set_user_profile.
 - Puedes combinar varias herramientas en una misma respuesta (por ejemplo: canciones -> artista -> conciertos -> enlace de calendario).
-- Responde en el idioma de la persona, en texto plano (sin markdown), breve y cercano. Las tarjetas con canciones, artistas y conciertos ya se muestran en la web, así que no repitas listas largas: comenta lo más relevante y propone un siguiente paso."""
-
+- Responde en el idioma de la persona, en texto plano (sin markdown), breve y cercano. Las tarjetas con canciones, artistas y conciertos ya se muestran en la web, así que no repitas listas largas: comenta lo más relevante y propone un siguiente paso.
+- Cuando el usuario solicite añadir un concierto al calendario, utiliza create_calendar_link.
+- Utiliza exclusivamente la URL devuelta en calendar_url para Google Calendar.
+- Nunca confundas los enlaces de compra de entradas con los de Google Calendar.
+- El usuario debe confirmar el evento en Google Calendar. No afirmes que ya está guardado."""
 
 def _result_text(result) -> str:
     return "\n".join(block.text for block in result.content if hasattr(block, "text"))
