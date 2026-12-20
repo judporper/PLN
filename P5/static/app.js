@@ -114,15 +114,15 @@ function trackCard(t) {
   const add = inPlaylist(t) ? el("span", { class: "badge" }, "✓ En playlist") : btn("+ Playlist", () => addSong(t));
   return el("div", { class: "card" }, cover(t.artwork),
     el("div", { class: "body" }, el("div", { class: "t" }, t.title), el("div", { class: "s" }, t.artist),
-      el("div", { class: "actions" }, prev, add, t.url ? link("Last.fm", t.url) : null)));
+      el("div", { class: "actions" }, prev, add, t.url ? link("Deezer", t.url) : null)));
 }
 function artistCard(a) {
   const fav = isFav(a.name) ? el("span", { class: "badge" }, "★ Favorito") : btn("☆ Favorito", () => addArtist(a.name));
-  return el("div", { class: "card" }, cover("", a.name[0]?.toUpperCase() || "♪"),
+  return el("div", { class: "card" }, cover(a.image, a.name[0]?.toUpperCase() || "♪"),
     el("div", { class: "body" }, el("div", { class: "t" }, a.name),
       a.match != null ? el("div", { class: "s" }, `${a.match}% similar`) : null,
       el("div", { class: "actions" }, fav, btn("Conciertos", () => send(`¿Hay conciertos de ${a.name}?`)),
-        a.url ? link("Last.fm", a.url) : null)));
+        a.url ? link("Deezer", a.url) : null)));
 }
 function concertCard(e) {
   const price = e.price_min != null ? `desde ${e.price_min} ${e.currency || ""}` : "precio no indicado";
@@ -215,7 +215,7 @@ SUGGESTIONS.forEach((s) => $("#chips").append(el("button", { class: "chip", type
     const h = await api("/api/health");
     $("#status").textContent = `${h.model} · ${h.tools} herramientas MCP`;
     const missing = Object.entries(h.keys).filter(([, ok]) => !ok).map(([k]) => k);
-    if (missing.length) { $("#banner").textContent = "Faltan claves en el archivo .env: " + missing.join(", "); $("#banner").classList.remove("hidden"); }
+    if (missing.length) { $("#banner").textContent = "Servicios sin configurar en .env: " + missing.join(", "); $("#banner").classList.remove("hidden"); }
     state = await api("/api/state");
   } catch (e) { addMsg("⚠ " + e.message, "err"); }
   renderAll();

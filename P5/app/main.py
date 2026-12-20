@@ -11,7 +11,7 @@ from pydantic import BaseModel
 
 from . import storage
 from .agent import MusicAgent
-from .config import OPENAI_MODEL, STATIC_DIR, keys_status
+from .config import MODEL_LABEL, STATIC_DIR, keys_status
 
 agent = MusicAgent()
 
@@ -59,7 +59,7 @@ class ConcertIn(BaseModel):
 
 @app.get("/api/health")
 async def health():
-    return {"keys": keys_status(), "model": OPENAI_MODEL, "tools": len(agent.tools)}
+    return {"keys": keys_status(), "model": MODEL_LABEL, "tools": len(agent.tools)}
 
 
 @app.get("/api/tools")

@@ -16,7 +16,11 @@ async def main() -> None:
                 break
             if not text:
                 continue
-            out = await agent.chat("cli", text)
+            try:
+                out = await agent.chat("cli", text)
+            except Exception as exc:
+                print(f"Error: {exc}")
+                continue
             for item in out["trace"]:
                 if item["type"] == "model_call":
                     print(f"  [modelo] paso {item['step']} -> {item['finish_reason']} ({item['ms']} ms)")
